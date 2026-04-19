@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Claude Code local state
+.claude/
+
+# Personal notes / drafts
+NOTES.md
+TODO.md
+scratch/
+
+# Build / test output
+dist/
+build/
+*.pdf
+!templates/**/*.pdf
+tmp/

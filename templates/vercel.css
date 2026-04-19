@@ -1,0 +1,290 @@
+/* ═══════════════════════════════════════════════
+   Vercel 风格 · 文档模板 CSS
+   气质：极简黑白灰，阴影当边框，编译器美学
+   适用：技术文档、产品说明、需要冷静专业感的内容
+   ═══════════════════════════════════════════════ */
+
+/* ── 基础 ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #ffffff;
+  color: #171717;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+/* ── 标题区 ── */
+.header {
+  padding-bottom: 64px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+.header__subtitle {
+  color: #666666;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.header__title {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+.header__meta {
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ── 目录 ── */
+.toc {
+  padding: 64px 0;
+}
+
+.toc__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666666;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.toc__list {
+  list-style: none;
+}
+
+.toc__item {
+  padding: 8px 0;
+  font-size: 15px;
+  color: #171717;
+}
+
+.toc__item--disabled {
+  color: #666666;
+}
+
+.toc__item--disabled::after {
+  content: '（本版不含）';
+  font-size: 12px;
+  color: #999;
+  margin-left: 8px;
+}
+
+/* ── 章节 ── */
+.section {
+  padding: 64px 0;
+}
+
+.section + .section {
+  box-shadow: 0 -1px 0 rgba(0,0,0,0.08);
+}
+
+.section__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section__title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.section__desc {
+  color: #666666;
+  margin-bottom: 32px;
+}
+
+/* ── 卡片（通用） ── */
+.card {
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.08),
+    0 2px 4px rgba(0,0,0,0.04),
+    0 8px 16px rgba(0,0,0,0.04),
+    inset 0 0 0 1px rgba(255,255,255,0.1);
+  margin-bottom: 16px;
+}
+
+.card__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.card__title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.card p { color: #171717; }
+.card p + p { margin-top: 12px; }
+
+/* ── 两列人物卡片 ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 640px) {
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+/* ── 高亮框 ── */
+.highlight {
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+  margin-bottom: 32px;
+}
+
+.highlight__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.highlight strong { font-weight: 600; }
+
+/* ── Claude 点评 ── */
+.claude-comment {
+  background: #171717;
+  color: #ededed;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 32px;
+}
+
+.claude-comment__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(237,237,237,0.5);
+  margin-bottom: 4px;
+}
+
+.claude-comment__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ededed;
+  margin-bottom: 16px;
+}
+
+.claude-comment p {
+  color: rgba(237,237,237,0.85);
+  line-height: 1.8;
+}
+
+.claude-comment p + p { margin-top: 12px; }
+
+/* ── 页脚 ── */
+.footer {
+  padding-top: 64px;
+  text-align: center;
+  color: #666666;
+  font-size: 13px;
+}
+
+/* ── 打印：出版物逻辑 ── */
+@media print {
+  @page { size: A4; margin: 10mm 12mm; }
+
+  /* 全局：白底、字号放大、间距收紧 */
+  body { background: #fff !important; font-size: 14px !important; line-height: 1.7 !important; }
+  .container { padding: 0 !important; max-width: 100% !important; }
+
+  /* 卡片去掉阴影和圆角，改用细线分隔 */
+  .card {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(0,0,0,0.12) !important;
+    padding: 16px 0 !important;
+  }
+
+  .card-grid { gap: 0 !important; margin-bottom: 24px !important; }
+
+  /* 高亮框：不用背景色，用左边线 */
+  .highlight {
+    background: #fff !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border-left: 3px solid rgba(0,0,0,0.25) !important;
+    padding: 12px 20px !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Claude 点评：浅灰底+左粗线 */
+  .claude-comment {
+    background: #f8f8f8 !important;
+    color: #171717 !important;
+    border-left: 4px solid #333 !important;
+    border-radius: 0 !important;
+    padding: 16px 20px !important;
+  }
+  .claude-comment__label { color: #666 !important; }
+  .claude-comment__title { color: #171717 !important; }
+  .claude-comment p { color: #333 !important; }
+
+  /* 章节间距收紧 */
+  .section { padding: 28px 0 !important; }
+  .section + .section { box-shadow: 0 -1px 0 rgba(0,0,0,0.08) !important; }
+  .section__desc { margin-bottom: 20px !important; }
+
+  /* 标题 */
+  .header { padding-bottom: 32px !important; }
+  .header__title { font-size: 26px !important; margin-bottom: 10px !important; }
+  .section__title { font-size: 20px !important; margin-bottom: 8px !important; border-bottom: 1.5px solid rgba(0,0,0,0.15); padding-bottom: 6px; }
+  .card__title { font-size: 15px !important; margin-bottom: 8px !important; }
+
+  /* 目录紧凑 */
+  .toc { padding: 20px 0 !important; }
+  .toc__item { padding: 4px 0 !important; }
+
+  /* 页脚 */
+  .footer { padding-top: 32px !important; }
+
+  /* ── 防断层 ── */
+  .card, .highlight, .claude-comment, .card-grid { break-inside: avoid; }
+  table, thead, tbody, tr { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  .section__label, .section__title, .section__desc { break-after: avoid; }
+  .card__label, .card__title { break-after: avoid; }
+  .highlight__label { break-after: avoid; }
+  .claude-comment__label, .claude-comment__title { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+
+  /* 逐字稿（如有） */
+  .transcript-section { page-break-before: always; }
+  .transcript-content p { break-inside: avoid; }
+}
